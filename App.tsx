@@ -1,20 +1,24 @@
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import AgeGateScreen from './screens/AgeGateScreen';
+import HomeScreen from './screens/HomeScreen';
 
 export default function App() {
+  const [acknowledged, setAcknowledged] = useState(false);
+
+  if (!acknowledged) {
+    return (
+      <>
+        <StatusBar style="light" />
+        <AgeGateScreen onAcknowledge={() => setAcknowledged(true)} />
+      </>
+    );
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <StatusBar style="light" />
+      <HomeScreen />
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
